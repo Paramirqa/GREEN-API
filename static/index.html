@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+
+    <title>Green API</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+        }
+
+        .container {
+            width: 900px;
+            margin: 40px auto;
+            display: flex;
+            gap: 40px;
+        }
+
+        .left {
+            width: 350px;
+        }
+
+        .right {
+            flex: 1;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        textarea {
+            height: 450px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="left">
+
+            <input id="idInstance" placeholder="idInstance">
+
+            <input id="apiToken" placeholder="ApiTokenInstance">
+
+            <button onclick="callApi('getSettings')">getSettings</button>
+
+            <button onclick="callApi('getStateInstance')">getStateInstance</button>
+
+            <br>
+
+            <input id="phone" placeholder="77771234567@c.us">
+
+            <textarea id="message" placeholder="Hello World"></textarea>
+
+            <button onclick="callApi('sendMessage')">sendMessage</button>
+
+            <br>
+
+            <input id="filePhone" placeholder="77771234567@c.us">
+
+            <input id="fileUrl" placeholder="https://my.site.com/img/horse.png">
+
+            <button onclick="callApi('sendFileByUrl')">sendFileByUrl</button>
+
+        </div>
+
+        <div class="right">
+
+            <h3>Ответ:</h3>
+
+            <textarea id="response" readonly></textarea>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        async function callApi(method) {
+
+            const data = {
+                idInstance: document.getElementById("idInstance").value,
+                apiToken: document.getElementById("apiToken").value,
+                phone: document.getElementById("phone").value,
+                message: document.getElementById("message").value,
+                fileUrl: document.getElementById("fileUrl").value
+            }
+
+            const res = await fetch("/" + method, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            })
+
+            const json = await res.json()
+
+            document.getElementById("response").value =
+                JSON.stringify(json, null, 2)
+
+        }
+
+    </script>
+
+</body>
+
+</html>
