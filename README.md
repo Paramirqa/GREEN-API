@@ -41,14 +41,6 @@ GET /getSettings
 ### Endpoint
 GET /getStateInstance
 
-### Возможные статусы
-
-- `notAuthorized` — WhatsApp не подключен
-- `authorized` — инстанс активен
-- `blocked` — инстанс заблокирован
-
----
-
 ## sendMessage
 
 Отправляет текстовое сообщение.
@@ -162,8 +154,13 @@ ApiTokenInstance
 # Проверка работы
 
 1. Нажать **getSettings**
+
+![Api answer](screens/api-ans.png)
+
 2. Проверить статус через **getStateInstance**
+
 3. Отправить сообщение через **sendMessage**
-4. Отправить файл через **sendFileByUrl**
+
+![Send message](screens/send-mes.png)
 
 Ответ API будет отображён в правой части страницы.
